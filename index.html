@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculadora Básica</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      margin-top: 50px;
+    }
+
+    .calculadora {
+      width: 260px;
+      background: #313131;
+      padding: 14px;
+      border-radius: 12px;
+    }
+
+    #pantalla {
+      width: 100%;
+      height: 52px;
+      background: #c8f1fc;
+      border: 4px solid #5c5c5c;
+      box-shadow: inset 0 0 0 4px #72c4e8;
+      text-align: right;
+      font-size: 26px;
+      font-weight: bold;
+      color: #12648d;
+      margin-bottom: 14px;
+      box-sizing: border-box;
+      padding: 5px 10px;
+    }
+
+    .botones {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    button {
+      height: 52px;
+      background: #ff9900;
+      border: 3px solid #818181;
+      border-radius: 10px;
+      font-size: 22px;
+      font-weight: bold;
+      color: #000000;
+      cursor: pointer;
+    }
+
+    button:active {
+      background: #fd0000;
+    }
+
+    .borrar {
+      width: 100%;
+      margin-top: 8px;
+      height: 36px;
+      font-size: 16px;
+      background: #bb2424;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="calculadora">
+    <div class="solar"></div>
+    <input type="text" id="pantalla" readonly>
+
+    <div class="botones">
+      <button onclick="poner('7')">7</button>
+      <button onclick="poner('8')">8</button>
+      <button onclick="poner('9')">9</button>
+      <button onclick="poner('/')">÷</button>
+
+      <button onclick="poner('4')">4</button>
+      <button onclick="poner('5')">5</button>
+      <button onclick="poner('6')">6</button>
+      <button onclick="poner('*')">x</button>
+
+      <button onclick="poner('1')">1</button>
+      <button onclick="poner('2')">2</button>
+      <button onclick="poner('3')">3</button>
+      <button onclick="poner('-')">-</button>
+
+      <button onclick="poner('0')">0</button>
+      <button onclick="poner('.')">.</button>
+      <button onclick="calcular()">=</button>
+      <button onclick="poner('+')">+</button>
+    </div>
+
+    <button class="borrar" onclick="limpiar()">limpiar</button>
+  </div>
+
+  <script>
+    let pantalla = document.getElementById("pantalla");
+
+    function poner(valor) {
+      pantalla.value = pantalla.value + valor;
+    }
+
+    function calcular() {
+      pantalla.value = eval(pantalla.value);
+    }
+
+    function limpiar() {
+      pantalla.value = "";
+    }
+  </script>
+</body>
+</html>
